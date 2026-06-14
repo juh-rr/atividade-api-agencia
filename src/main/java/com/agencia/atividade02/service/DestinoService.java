@@ -1,57 +1,47 @@
 package com.agencia.atividade02.service;
 
-import java.util.ArrayList;
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.agencia.atividade02.model.Destino;
+import com.agencia.atividade02.repository.DestinoRepository;
 
 @Service
 public class DestinoService {
 
-    private List<Destino> destinos = new ArrayList<>();
-
-    private Long nextId = 1L;
+    @Autowired
+    private DestinoRepository destinoRepository;
 
     public Destino cadastrarDestino(Destino destino) {
-
-        destino.setId(nextId++);
-        destinos.add(destino);
-        return destino;
+        return destinoRepository.save(destino);
     }
 
     public List<Destino> listarDestinos() {
-        return destinos;
+        return destinoRepository.findAll();
     }
 
     public Destino buscarPorId(Long id) {
-        for (Destino destino : destinos) {
-            if (destino.getId().equals(id)) {
-                return destino;
-            }
-        }
-        return null;
+        return destinoRepository.findById(id).orElse(null);
     }
 
     public List<Destino> pesquisarDestino(String termo) {
 
-        List<Destino> resultados = new ArrayList<>();
-
-        for (Destino destino : destinos) {
-
-            if (destino.getNome().toLowerCase().contains(termo.toLowerCase())
-                    || destino.getLocalizacao().toLowerCase().contains(termo.toLowerCase())) {
-
-                resultados.add(destino);
-            }
-        }
-
-        return resultados;
+    return destinoRepository
+            .findByNomeContainingIgnoreCaseOrLocalizacaoContainingIgnoreCase(
+                    termo,
+                    termo);
     }
 
     public boolean excluirDestino(Long id) {
-        return destinos.removeIf(destino -> destino.getId().equals(id));
+
+        if (destinoRepository.existsById(id)) {
+            destinoRepository.deleteById(id);
+            return true;
+        }
+
+    return false;
     }
 
     public Destino avaliarDestino(Long id, int nota) {
@@ -76,7 +66,7 @@ public class DestinoService {
         destino.setNotaMedia(
             somaNotas / destino.getQuantidadeAvaliacoes());
 
-        return destino;
+        return destinoRepository.save(destino);
     }
 
     public Destino atualizarDestino(Long id, Destino novoDestino) {
@@ -99,7 +89,7 @@ public class DestinoService {
             destino.setDescricao(novoDestino.getDescricao());
         }
 
-        return destino;
+        return destinoRepository.save(destino);
     }
 
 }

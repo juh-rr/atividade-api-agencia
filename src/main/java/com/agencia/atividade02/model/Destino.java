@@ -1,7 +1,17 @@
 package com.agencia.atividade02.model;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
+
+@Entity
+@Table(name = "destinos")
 public class Destino {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String nome;
     private String localizacao;
@@ -61,11 +71,11 @@ public class Destino {
         this.notaMedia = notaMedia;
     }
 
-    public int getQuantidadeAvaliacoes() {
+    public Integer getQuantidadeAvaliacoes() {
         return quantidadeAvaliacoes;
     }
 
-    public void setQuantidadeAvaliacoes(int quantidadeAvaliacoes) {
+    public void setQuantidadeAvaliacoes(Integer quantidadeAvaliacoes) {
         this.quantidadeAvaliacoes = quantidadeAvaliacoes;
     }
 }
